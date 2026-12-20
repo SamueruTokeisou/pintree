@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { getToken } from 'next-auth/jwt';
 export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
-  const publicPath = path === '/login' || path.startsWith('/api/auth/') || path === '/robots.txt' || path === '/nav-icon.svg' || path.startsWith('/favicon/');
+  const publicPath = path === '/' || path.startsWith('/site-icons/') || path === '/login' || path.startsWith('/api/auth/') || path === '/robots.txt' || path === '/nav-icon.svg' || path.startsWith('/favicon/');
   let response: NextResponse | undefined;
   if (!publicPath) {
     const secret = process.env.NEXTAUTH_SECRET || (process.env.ADMIN_PASSWORD ? 'samueru-private-v1:' + process.env.ADMIN_PASSWORD : undefined);
@@ -14,7 +14,7 @@ export async function middleware(request: NextRequest) {
     }
   }
   response ??= NextResponse.next();
-  response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  if (path !== '/') response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
   response.headers.set('Referrer-Policy', 'no-referrer');
   response.headers.set('Cache-Control', 'private, no-store');
   return response;

@@ -1,0 +1,25 @@
+.shelf{--bg:#f5f5f7;--panel:white;--ink:#1d1d1f;--sub:#66666c;background:var(--bg);color:var(--ink);min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:85px}
+.shelf header{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 79%,transparent);backdrop-filter:blur(24px);border-bottom:1px solid #8882}
+.shelf header div,.shelf article{width:min(1060px,91%);margin:auto}
+.shelf header div,.shelf a,.shelf label,.shelf nav,.shelf .nav-letter{display:flex;align-items:center;gap:8px}
+.shelf header div{height:56px;font-weight:650;font-size:18px}
+.shelf header a{margin-left:auto;font-size:13px;color:var(--sub);font-weight:500}
+.shelf .intro{text-align:center;padding:62px 0 36px;background:radial-gradient(ellipse at 45% 52%,#68afff24,transparent 62%)}
+.shelf small{color:#3576bc;font-size:11px;letter-spacing:.17em;font-weight:700}
+.shelf h1{font-size:clamp(38px,5vw,54px);font-weight:700;letter-spacing:-.045em;margin:3px 0 24px}
+.shelf label{max-width:550px;margin:auto;background:var(--panel);border-radius:17px;padding:0 18px;color:var(--sub);box-shadow:0 6px 26px #1235670c,0 0 0 1px #8882}
+.shelf label:focus-within{outline:3px solid #007aff60}
+.shelf input{width:100%;height:54px;background:none;outline:none;color:var(--ink)}
+.shelf nav{flex-wrap:wrap;justify-content:center;gap:6px}
+.shelf button{border-radius:40px;background:var(--panel);padding:9px 15px;font-size:14px}
+.shelf button[aria-pressed=true]{color:var(--bg);background:var(--ink)}
+.shelf h2{font-size:23px;font-weight:650;letter-spacing:-.03em;margin:36px 0 14px}
+.shelf section>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.shelf section a{background:var(--panel);border-radius:20px;padding:21px 18px;gap:14px;box-shadow:0 2px 8px #10182805;transition:box-shadow .2s}
+.shelf section a:hover{box-shadow:0 6px 24px #18345715;color:#007aff}
+.shelf section svg{margin-left:auto;color:var(--sub)}
+.shelf p{font-size:13px;color:var(--sub);margin-top:3px}
+.shelf .nav-letter{width:46px;height:46px;border-radius:14px;justify-content:center;font-weight:bold;flex-shrink:0}
+.shelf img{max-height:28px;object-fit:contain}
+@media(max-width:650px){.shelf .intro{padding:34px 0 24px}.shelf button{padding:7px 11px;font-size:13px}.shelf section a{padding:14px}.shelf section>div{gap:9px}}
+@media(prefers-color-scheme:dark){.shelf{--bg:#101012;--ink:#fafafa;--panel:#202023;--sub:#b1b1b7}.shelf small{color:#80bcff}}

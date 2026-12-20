@@ -12,6 +12,8 @@ const views = [
   { id: 'favorites', label: '常用入口', icon: Star }, { id: 'inbox', label: '待整理', icon: Inbox },
   { id: 'archived', label: '归档', icon: Archive }, { id: 'trashed', label: '回收站', icon: Trash2 },
 ];
+import groups from './groups.json';
+function groupOf(name:string){return Object.entries(groups).find(([,items])=>items.includes(name))?.[0] || name}
 const topics = [
   { title: '日语听读', note: '从一句话，到一个新世界', icon: BookOpen, tag: '日语', color: 'blue' },
   { title: '字幕与音频', note: '听见、记录，再分享', icon: Clapperboard, tag: '字幕与音频', color: 'rose' },
@@ -100,7 +102,7 @@ export default function Workspace() {
       if (categories.some(c => c.name === view)) return b.category === view;
       return true;
     });
-    if (sub) bookmarks = bookmarks.filter(b => b.subcategory === sub);
+    if (sub) bookmarks = bookmarks.filter(b => groupOf(b.subcategory) === sub);
     if (tag) bookmarks = bookmarks.filter(b => matchesTag(b, tag));
     if (kind !== 'all') bookmarks = bookmarks.filter(b => b.kind === kind);
     const words = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -112,7 +114,7 @@ export default function Workspace() {
   }, [data, view, query, sub, tag, sort, kind]);
   const home = view === 'home' && !query && !tag;
   const pageTitle = category?.name || views.find(v=>v.id===view)?.label || '专题收藏';
-  const subcategories = [...new Set(active.filter(b=>b.category===view).map(b=>b.subcategory).filter(Boolean))];
+  const subcategories = [...new Set(active.filter(b=>b.category===view).map(b=>groupOf(b.subcategory)).filter(Boolean))];
   const tags = [...new Set(filtered.flatMap(b=>b.tags))].slice(0,16);
   function startAdd() { setEditing({ category: category?.name || '待整理', subcategory: '', title: '', url: '', description: '', tags: [], status: category ? 'active' : 'inbox', kind:'site', favorite:false }); }
   async function submitBookmark(event: FormEvent<HTMLFormElement>) {
@@ -169,7 +171,7 @@ export default function Workspace() {
         <span className="nav-card-copy"><strong>{b.title}</strong><span>{b.description || b.subcategory || hostname(b.url)}</span><small>{hostname(b.url)}</small></span>
       </a>
       <div className="nav-card-bottom">
-        <button className="nav-category-label" onClick={()=>{navigate(b.category);setSub(b.subcategory);}}>{b.subcategory || b.category}</button>
+        <button className="nav-category-label" onClick={()=>{navigate(b.category);setSub(groupOf(b.subcategory));}}>{groupOf(b.subcategory) || b.category}</button>
         <div className="nav-card-actions">
           {b.status==='trashed' ? <button disabled={saving} aria-label={'恢复 '+b.title} title="恢复" onClick={()=>update(b,{status:'inbox'},'已恢复到待整理')}><RotateCcw size={15}/></button> : <>
             <button disabled={saving} className={b.favorite?'starred':''} aria-label={(b.favorite?'取消常用 ':'设为常用 ')+b.title} title={b.favorite?'取消常用':'设为常用'} onClick={()=>update(b,{favorite:!b.favorite},b.favorite?'已移出常用':'已设为常用')}><Star size={15} fill={b.favorite?'currentColor':'none'}/></button>
